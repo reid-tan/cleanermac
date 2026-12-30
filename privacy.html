@@ -24,7 +24,7 @@
   <!-- ========== 简体中文 ========== -->
   <article lang="zh-Hans">
     <h1>Tidy Disk 隐私政策</h1>
-    <p class="meta">生效日期：2026 年 11 月 5 日 · 适用版本：Tidy Disk 1.0 及以后版本（含菜单栏助手 TidyDiskMenu）</p>
+    <p class="meta">生效日期：2026 年 12 月 30 日 · 适用版本：Tidy Disk 1.0 及以后版本（含菜单栏组件 TidyDiskMenu）</p>
 
     <section class="card summary">
       <h2>简要说明</h2>
@@ -32,7 +32,7 @@
         <li><strong>我们不收集任何数据。</strong>不需要注册或登录，没有账号体系。</li>
         <li><strong>扫描和清理全部在你的 Mac 上完成</strong>，文件名、路径、文件内容都不会离开你的电脑。</li>
         <li><strong>没有统计分析、广告或任何第三方 SDK</strong>，也不追踪你。</li>
-        <li>联网只用于两件事：检查已装应用有没有更新，以及你主动点「测速」时运行 macOS 自带的测速工具。详见第 5 节。</li>
+        <li>联网只用于检查已装应用有没有更新、向 Apple 核对开发者证书、通过 App Store 购买会员，以及你主动点「测速」时运行 macOS 自带的测速工具。详见第 5 节。</li>
       </ul>
     </section>
 
@@ -44,12 +44,14 @@
 
     <section class="card">
       <h2>2. 应用在本机读取哪些信息，用来做什么</h2>
-      <p>为了实现清理和监控功能，应用会在你的 Mac 上<strong>本地</strong>读取以下信息。它们只在内存中处理或保存在本机，不会发送给我们；除第 5 节说明的应用更新检查外，也不会发送给任何第三方：</p>
+      <p>为了实现清理和监控功能，应用会在你的 Mac 上<strong>本地</strong>读取以下信息。它们只在内存中处理或保存在本机，不会发送给我们；除第 5 节说明的情况外，也不会发送给任何第三方：</p>
       <ul>
         <li><strong>文件和文件夹信息</strong>（名称、大小、修改/创建时间）：用于找出系统垃圾、缓存、日志、大文件、重复文件、旧安装包和应用残留，并在列表中显示。</li>
-        <li><strong>已安装的应用和启动项</strong>：用于卸载残留清理、应用更新检查和启动项管理。</li>
-        <li><strong>系统状态</strong>（CPU、内存、存储空间、电池、网络流量、开机时长）：用于在主程序和菜单栏助手中显示，以及在开机超过一周时建议重启。</li>
-        <li><strong>应用设置</strong>：你的偏好设置和磁盘授权书签，保存在本机的 UserDefaults 和 App Group 中，供主程序和菜单栏助手共享。</li>
+        <li><strong>已安装的应用和启动项</strong>：用于卸载残留清理、应用更新检查、恶意软件检查和启动项管理。</li>
+        <li><strong>应用权限列表（可选）</strong>：只有你打开「应用权限」工具、并且授予了完全磁盘访问时，应用才会读取系统记录的「哪些应用有哪些隐私权限」，用来显示给你看。它只读取、不修改，看完不保存。</li>
+        <li><strong>照片</strong>：查找相似照片时在本机比较图片内容，不保存也不上传。</li>
+        <li><strong>系统状态</strong>（CPU、内存、存储空间、电池、网络流量、开机时长）：用于在主程序和菜单栏组件中显示，以及在开机超过一周时建议重启。</li>
+        <li><strong>应用设置</strong>：你的偏好设置和磁盘授权书签，保存在本机的 UserDefaults 和 App Group 中，供主程序和菜单栏组件共享。</li>
       </ul>
     </section>
 
@@ -59,22 +61,24 @@
         <li><strong>沙盒</strong>：Tidy Disk 运行在 Apple App 沙盒中，只能访问你明确授权的位置。</li>
         <li><strong>磁盘访问</strong>：需要扫描应用容器以外的内容时，应用会通过系统标准的打开面板请你授权（通常是启动磁盘）。授权以安全书签的形式保存在本机，你可以随时在应用「设置」中撤销。</li>
         <li><strong>完全磁盘访问（可选）</strong>：不授予也能正常使用，只是少数受系统保护的文件夹（如邮件、Safari 数据）无法扫描。你可以在「系统设置 › 隐私与安全性 › 完全磁盘访问」中随时开启或关闭。</li>
-        <li><strong>登录项</strong>：菜单栏助手注册为登录项，可在应用设置或「系统设置 › 通用 › 登录项」中关闭。</li>
-        <li><strong>定位服务（可选）</strong>：macOS 要求获得定位授权后才能读取 Wi-Fi 名称，菜单栏助手只用它显示当前网络的名称，不会保存或发送你的位置。不授权时只是看不到 Wi-Fi 名称。</li>
+        <li><strong>菜单栏组件和登录项</strong>：菜单栏组件默认只在 Tidy Disk 打开时显示，并和它一起退出。第一次退出时会问你要不要留着，你同意了才会继续运行。「登录时启动」默认关闭，只有你打开后才会注册登录项，可以随时在应用设置或「系统设置 › 通用 › 登录项」中关闭。</li>
+        <li><strong>定位服务（可选）</strong>：macOS 要求获得定位授权后才能读取 Wi-Fi 名称，菜单栏组件只用它显示当前网络的名称，不会保存或发送你的位置。不授权时只是看不到 Wi-Fi 名称。</li>
       </ul>
     </section>
 
     <section class="card">
       <h2>4. 文件删除</h2>
-      <p>清理前，应用都会先列出要处理的项目并请你确认。默认情况下文件会<strong>移到废纸篓</strong>，你可以从废纸篓恢复。只有以下情况会永久删除，并且同样会先经你确认：清空废纸篓、应用会自动重建的系统缓存和日志、Xcode 编译缓存和设备日志。应用不会删除系统文件。</p>
+      <p>清理前，应用都会先列出要处理的项目并请你确认。默认情况下文件会<strong>移到废纸篓</strong>，你可以从废纸篓恢复。以下内容会直接删除、不经过废纸篓，确认时会写明：废纸篓里的内容；可以重新生成或重新下载的缓存、日志和下载内容（包括开发工具的编译缓存、设备支持文件和依赖包）；以及读不出内容的损坏偏好设置。应用不会删除系统文件。</p>
     </section>
 
     <section class="card">
       <h2>5. 网络连接</h2>
-      <p>Tidy Disk 没有自己的服务器，也不会向我们发送任何内容。只有以下两种情况会联网：</p>
+      <p>Tidy Disk 没有自己的服务器，也不会向我们发送任何内容。只有以下几种情况会联网：</p>
       <ul>
-        <li><strong>应用更新检查</strong>：在一键体检或应用管理里检查更新时，主程序会发送只读的 HTTPS 或 HTTP 请求。对 App Store 应用，它会把这些应用的 bundle ID 和你所在的地区发给 Apple 的公开接口 <code>itunes.apple.com/lookup</code>，比较版本号，适用 <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple 隐私政策</a>。对使用 Sparkle 更新框架的应用，它会读取该应用自己声明的更新源，因此对应的开发者服务器可能看到你的 IP 地址等常规请求信息，适用该开发者的隐私政策。应用不会下载或安装更新，也不会改动其他应用。</li>
-        <li><strong>网络测速</strong>：只有你在菜单栏助手里点击「测速」时，才会运行 macOS 自带的 <code>/usr/bin/networkQuality</code>，连接 Apple 的测速服务器，适用 Apple 隐私政策。测速结果只显示在本机，我们不会收到。</li>
+        <li><strong>应用更新检查</strong>：在一键体检或应用管理里检查更新时，主程序会发送只读的 HTTPS 或 HTTP 请求。对 App Store 应用，它会把这些应用的 bundle ID 和你所在的地区发给 Apple 的公开接口 <code>itunes.apple.com/lookup</code>，比较版本号；个别应用还会读取它在 App Store 上的公开网页，适用 <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple 隐私政策</a>。对使用 Sparkle 更新框架的应用，它会读取该应用自己声明的更新源，因此对应的开发者服务器可能看到你的 IP 地址等常规请求信息，适用该开发者的隐私政策。应用不会下载或安装更新，也不会改动其他应用。</li>
+        <li><strong>证书核对</strong>：检查恶意软件和可疑启动项时，macOS 可能会向 Apple 查询开发者证书有没有被吊销。这由系统完成，不包含你的文件内容。</li>
+        <li><strong>会员购买</strong>：查看价格、购买、恢复和核对会员状态都通过 Apple 的 App Store 完成，由 Apple 处理付款。我们不会收到你的姓名、邮箱或付款信息，会员状态只在本机读取。</li>
+        <li><strong>网络测速</strong>：只有你在菜单栏组件里点击「测速」时，才会运行 macOS 自带的 <code>/usr/bin/networkQuality</code>，连接 Apple 的测速服务器，适用 Apple 隐私政策。测速结果只显示在本机，我们不会收到。</li>
       </ul>
     </section>
 
@@ -108,7 +112,7 @@
   <!-- ========== English ========== -->
   <article lang="en">
     <h1>Tidy Disk Privacy Policy</h1>
-    <p class="meta">Effective date: November 5, 2026 · Applies to Tidy Disk 1.0 and later, including the TidyDiskMenu menu bar helper</p>
+    <p class="meta">Effective date: December 30, 2026 · Applies to Tidy Disk 1.0 and later, including the TidyDiskMenu menu bar widget</p>
 
     <section class="card summary">
       <h2>In short</h2>
@@ -116,7 +120,7 @@
         <li><strong>We collect no data.</strong> There is no account and no sign-in.</li>
         <li><strong>Scanning and cleaning happen entirely on your Mac.</strong> File names, paths and contents never leave your computer.</li>
         <li><strong>No analytics, ads or third-party SDKs</strong>, and no tracking.</li>
-        <li>The app goes online for only two things: checking installed apps for updates, and running the built-in macOS speed test when you click "Test Speed". See section 5.</li>
+        <li>The app goes online only to check installed apps for updates, to have macOS check developer certificates with Apple, to buy a membership through the App Store, and to run the built-in macOS speed test when you click "Test Speed". See section 5.</li>
       </ul>
     </section>
 
@@ -128,12 +132,14 @@
 
     <section class="card">
       <h2>2. What the app reads on your Mac, and why</h2>
-      <p>To provide its features, the app reads the following <strong>locally</strong>. It is processed in memory or kept on your Mac. It is never sent to us, and apart from the app update check described in section 5, it is never sent to anyone else:</p>
+      <p>To provide its features, the app reads the following <strong>locally</strong>. It is processed in memory or kept on your Mac. It is never sent to us, and apart from what section 5 describes, it is never sent to anyone else:</p>
       <ul>
         <li><strong>File and folder information</strong> (name, size, modification/creation date): to find system junk, caches, logs, large and duplicate files, old installers and app leftovers, and to show them in lists.</li>
-        <li><strong>Installed apps and launch items</strong>: for leftover cleanup, app update checks and launch item management.</li>
-        <li><strong>System status</strong> (CPU, memory, storage, battery, network throughput, uptime): shown in the app and the menu bar helper, and used to suggest a restart after a week of uptime.</li>
-        <li><strong>App settings</strong>: your preferences and disk access bookmark, stored locally in UserDefaults and an App Group shared with the menu bar helper.</li>
+        <li><strong>Installed apps and launch items</strong>: for leftover cleanup, app update checks, the malware check and launch item management.</li>
+        <li><strong>App permissions list (optional)</strong>: only when you open the App Permissions tool and have granted Full Disk Access, the app reads the system's record of which apps hold which privacy permissions, to show it to you. It never changes that record and doesn't keep a copy.</li>
+        <li><strong>Photos</strong>: to find similar photos, pictures are compared on your Mac. Nothing is stored or uploaded.</li>
+        <li><strong>System status</strong> (CPU, memory, storage, battery, network throughput, uptime): shown in the app and the menu bar widget, and used to suggest a restart after a week of uptime.</li>
+        <li><strong>App settings</strong>: your preferences and disk access bookmark, stored locally in UserDefaults and an App Group shared with the menu bar widget.</li>
       </ul>
     </section>
 
@@ -143,22 +149,24 @@
         <li><strong>Sandbox</strong>: Tidy Disk runs in the Apple App Sandbox and can only access locations you explicitly grant.</li>
         <li><strong>Disk access</strong>: to scan beyond its container, the app asks you to grant access (usually to the startup disk) through the standard macOS open panel. Access is kept as a security-scoped bookmark on your Mac and can be revoked in the app's Settings.</li>
         <li><strong>Full Disk Access (optional)</strong>: the app works without it; a few protected folders (such as Mail and Safari data) just can't be scanned. You can turn it on or off in System Settings › Privacy &amp; Security › Full Disk Access.</li>
-        <li><strong>Login item</strong>: the menu bar helper is registered as a login item and can be turned off in the app's Settings or in System Settings › General › Login Items.</li>
-        <li><strong>Location Services (optional)</strong>: macOS only reveals the Wi-Fi network name after location access is granted. The menu bar helper uses it only to show the name of your current network, and never stores or sends your location. Without it, the Wi-Fi name just isn't shown.</li>
+        <li><strong>Menu bar widget and login item</strong>: by default the menu bar widget appears only while Tidy Disk is open and quits with it. The first time you quit, the app asks whether to keep it, and it stays only if you say yes. Launch at Login is off by default; a login item is registered only after you turn it on, and you can turn it off at any time in the app's Settings or in System Settings › General › Login Items.</li>
+        <li><strong>Location Services (optional)</strong>: macOS only reveals the Wi-Fi network name after location access is granted. The menu bar widget uses it only to show the name of your current network, and never stores or sends your location. Without it, the Wi-Fi name just isn't shown.</li>
       </ul>
     </section>
 
     <section class="card">
       <h2>4. File removal</h2>
-      <p>Before anything is removed, the app lists the items and asks you to confirm. By default files are <strong>moved to the Trash</strong>, so you can restore them. Files are permanently deleted only in these cases, also after your confirmation: emptying the Trash, system caches and logs that apps rebuild automatically, and Xcode build caches and device logs. The app never removes system files.</p>
+      <p>Before anything is removed, the app lists the items and asks you to confirm. By default files are <strong>moved to the Trash</strong>, so you can restore them. These are deleted directly, without the Trash, and the confirmation says so: the contents of the Trash; caches, logs and downloads that can be rebuilt or downloaded again (including build caches, device support files and packages of developer tools); and damaged preference files that can no longer be read. The app never removes system files.</p>
     </section>
 
     <section class="card">
       <h2>5. Network connections</h2>
-      <p>Tidy Disk has no servers of its own and sends nothing to us. It goes online in only these two cases:</p>
+      <p>Tidy Disk has no servers of its own and sends nothing to us. It goes online only in these cases:</p>
       <ul>
-        <li><strong>App update check</strong>: when updates are checked in Quick Check or App Manager, the main app makes read-only HTTPS or HTTP requests. For App Store apps, it sends those apps' bundle IDs and your region to Apple's public <code>itunes.apple.com/lookup</code> API to compare versions, under the <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy Policy</a>. For apps that use the Sparkle update framework, it reads the update feed that app declares, so that developer's server may see your IP address and other standard request details, under that developer's privacy policy. The app never downloads or installs updates and never changes other apps.</li>
-        <li><strong>Speed test</strong>: only when you click "Test Speed" in the menu bar helper, it runs the built-in macOS tool <code>/usr/bin/networkQuality</code>, which connects to Apple's test servers under the Apple Privacy Policy. Results are shown only on your Mac and are never sent to us.</li>
+        <li><strong>App update check</strong>: when updates are checked in Quick Check or App Manager, the main app makes read-only HTTPS or HTTP requests. For App Store apps, it sends those apps' bundle IDs and your region to Apple's public <code>itunes.apple.com/lookup</code> API to compare versions, and for some apps it also reads their public App Store page, under the <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy Policy</a>. For apps that use the Sparkle update framework, it reads the update feed that app declares, so that developer's server may see your IP address and other standard request details, under that developer's privacy policy. The app never downloads or installs updates and never changes other apps.</li>
+        <li><strong>Certificate check</strong>: while checking for malware and suspicious launch items, macOS may ask Apple whether a developer certificate has been revoked. The system does this; the contents of your files are not included.</li>
+        <li><strong>Membership</strong>: prices, purchases, restores and the membership status all go through Apple's App Store, and Apple handles the payment. We never receive your name, email or payment details, and the membership status is read only on your Mac.</li>
+        <li><strong>Speed test</strong>: only when you click "Test Speed" in the menu bar widget, it runs the built-in macOS tool <code>/usr/bin/networkQuality</code>, which connects to Apple's test servers under the Apple Privacy Policy. Results are shown only on your Mac and are never sent to us.</li>
       </ul>
     </section>
 
